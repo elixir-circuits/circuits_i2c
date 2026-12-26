@@ -15,18 +15,20 @@
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/elixir-circuits/circuits_i2c/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/elixir-circuits/circuits_i2c/tree/main)
 [![REUSE status](https://api.reuse.software/badge/github.com/elixir-circuits/circuits_i2c)](https://api.reuse.software/info/github.com/elixir-circuits/circuits_i2c)
 
-`Circuits.I2C` lets you communicate with hardware devices using the I2C protocol.
+`Circuits.I2C` lets you communicate with hardware devices using the I2C
+protocol.
 
-*This is the v2.0 branch. Circuits.I2C v1.x is still maintained in the [maint-v1.x branch](https://github.com/elixir-circuits/circuits_i2c/tree/maint-v1.x).*
+*This is the v2.0 branch. Circuits.I2C v1.x is still maintained in the
+[maint-v1.x
+branch](https://github.com/elixir-circuits/circuits_i2c/tree/maint-v1.x).*
 
-`Circuits.I2C` v2.0  is an almost backwards compatible update to `Circuits.I2C`
+`Circuits.I2C` v2.0 is an almost backwards compatible update to `Circuits.I2C`
 v1.x. Here's what's new:
 
-* Linux or Nerves are no longer required. In fact, the NIF supporting them won't
+- Linux or Nerves are no longer required. In fact, the NIF supporting them won't
   be compiled if you don't want it.
-* Develop using simulated I2C devices with
-  [CircuitsSim](https://github.com/elixir-circuits/circuits_sim)
-* Use USB->I2C adapters for development on your laptop (Coming soon)
+- Develop using simulated I2C devices with [CircuitsSim](https://github.com/elixir-circuits/circuits_sim)
+- Use USB->I2C adapters for development on your laptop (Coming soon)
 
 If you've used `Circuits.I2C` v1.x, nearly all of your code will be the same. If
 you're a library author, we'd appreciate if you could try this out and update
@@ -131,7 +133,7 @@ buses are available and then it calls the `open/2` callback to use the I2C bus.
 
 ### How do I debug?
 
-The most common issue is communicating with an I2C for the first time.  For I2C,
+The most common issue is communicating with an I2C for the first time. For I2C,
 first check that an I2C bus is available:
 
 ```elixir
@@ -173,15 +175,15 @@ Raspberry Pi runs the I2C bus at a low speed - probably for this reason.
 
 Other things to check:
 
-* Can you reduce the reads and writes? I2C devices let you read or write many
-  bytes at the same time. Each transaction has overhead so minimizing
-  transaction helps.
-* Can you reduce the total number of bytes in each transaction? For example, do
+- Can you reduce the reads and writes? I2C devices let you read or write many
+  bytes at the same time. Each transaction has overhead so minimizing transaction
+  helps.
+- Can you reduce the total number of bytes in each transaction? For example, do
   you need to read a particular register? Is there a mode that the device can be
   put it so that it only returns useful data?
-* Can a write and read be combined? The `Circuits.I2C.write_read` function is
-  more efficient than a separate write followed by a read.
-* Does the device support a queue mode? Some devices have internal queues that
+- Can a write and read be combined? The `Circuits.I2C.write_read` function is more
+  efficient than a separate write followed by a read.
+- Does the device support a queue mode? Some devices have internal queues that
   allow the host to copy out more than one sample each time.
 
 ### Where can I get help?
@@ -199,10 +201,9 @@ you're not using Nerves.
 
 You have a few options:
 
-1. Connect your I2C devices to a USB->I2C adapter like a [Adafruit FT232H
-   Breakout](https://www.adafruit.com/product/2264)
-2. Use the CircuitsSim backend
-3. Create a custom backend and use it to mock interactions with the Circuits.I2C
+1. Connect your I2C devices to a USB->I2C adapter like a [Adafruit FT232H Breakout](https://www.adafruit.com/product/2264)
+1. Use the CircuitsSim backend
+1. Create a custom backend and use it to mock interactions with the Circuits.I2C
    API
 
 ### Will it run on Arduino?
@@ -221,8 +222,8 @@ This project follows the [REUSE recommendations](https://reuse.software).
 All original source code in this project is licensed under Apache-2.0.
 Exceptions to Apache-2.0 licensing are:
 
-* Linux header files included for convenience under GPL-2.0-or-later WITH
+- Linux header files included for convenience under GPL-2.0-or-later WITH
   Linux-syscall-note
-* Configuration and data files are licensed under CC0-1.0
-* Documentation files are CC-BY-4.0
-* Erlang Embedded board images are Solderpad Hardware License v0.51.
+- Configuration and data files are licensed under CC0-1.0
+- Documentation files are CC-BY-4.0
+- Erlang Embedded board images are Solderpad Hardware License v0.51.
