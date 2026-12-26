@@ -192,10 +192,9 @@ The hardest part is communicating with a device for the first time. The issue is
 usually unrelated to `Circuits.I2C`. If you expand your searches to include
 Python and C forums, you'll frequently find the answer.
 
-If that fails, try posting a question to the [Elixir
-Forum](https://elixirforum.com/). Tag the question with `Nerves` and it will
-have a good chance of getting to the right people. Feel free to do this even if
-you're not using Nerves.
+For help specifically with `Circuits.I2C`, you may also find help on the
+[Nerves Discord](https://nerv.es/discord). Many
+[Nerves](http://nerves-project.org) users also use `Circuits.I2C`.
 
 ### Can I develop code that uses Circuits.I2C on my laptop?
 
